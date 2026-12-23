@@ -17,7 +17,7 @@
   "cardTitle": "BUON NATALE",
   "cardSubtitle": "a te che mi fai perdere la pazienza ogni volta che stiamo insieme",
   "cardSignature": "da parte di - indovina chi",
-  "videoSrc": "video.mov",
+  "videoSrc": "video.mp4",
   "suspenseStep1": "scopri cosa ti aspetta ...",
   "surprisePhotoSrc": "image.png",
   "finaleTitle": "ma scommetto che l'avessi già capito",
@@ -27,7 +27,7 @@
   "carrier": "",
   "trackingCode": "",
   "bgMusicTracks": "Ariana Grande – Not Just On Christmas.m4a",
-  "bgMusicVolume": 0.1
+  "bgMusicVolume": 0.04
 }
     </script>
 
@@ -1864,6 +1864,9 @@
             var bgAudio = new Audio();
             bgAudio.preload = 'auto';
             bgAudio.loop = false;
+            var bgAudioCtx = null;
+            var bgGainNode = null;
+            var bgMediaSource = null;
             var bgPlaylist = [];
             var bgTrackIndex = 0;
             var bgCurrentTrack = '';
@@ -1871,6 +1874,34 @@
             var bgPausedForVideo = false;
             var bgPausedForHidden = false;
             var unlockListenerAttached = false;
+
+            function getTargetBgVolume() {
+                var rawVol = Number(GIFT_CONFIG.bgMusicVolume);
+                if (isNaN(rawVol)) return 0.04;
+                return Math.min(0.6, Math.max(0, rawVol));
+            }
+
+            function ensureBgGain() {
+                try {
+                    if (!bgAudioCtx) {
+                        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return;
+                        bgAudioCtx = new AudioCtx();
+                        bgGainNode = bgAudioCtx.createGain();
+                        bgMediaSource = bgAudioCtx.createMediaElementSource(bgAudio);
+                        bgMediaSource.connect(bgGainNode);
+                        bgGainNode.connect(bgAudioCtx.destination);
+                    }
+                    if (bgAudioCtx.state === 'suspended') {
+                        bgAudioCtx.resume().catch(function () {});
+                    }
+                    var vol = getTargetBgVolume();
+                    bgGainNode.gain.setValueAtTime(vol, bgAudioCtx.currentTime);
+                    bgAudio.volume = 1;
+                } catch (e) {
+                    bgAudio.volume = getTargetBgVolume();
+                }
+            }
 
             function parseBgPlaylist() {
                 var raw = (GIFT_CONFIG.bgMusicTracks || '').split(',');
@@ -1882,6 +1913,7 @@
                 unlockListenerAttached = true;
                 function unlock() {
                     if (bgPausedForVideo || document.hidden) return;
+                    ensureBgGain();
                     if (!bgMusicStarted) {
                         startBgMusicIfNeeded();
                     } else if (bgAudio.paused) {
@@ -1890,13 +1922,17 @@
                     if (!bgAudio.paused) {
                         document.removeEventListener('pointerdown', unlock, true);
                         document.removeEventListener('touchstart', unlock, true);
+                        document.removeEventListener('click', unlock, true);
                         document.removeEventListener('keydown', unlock, true);
+                        document.removeEventListener('mousemove', unlock, true);
                         unlockListenerAttached = false;
                     }
                 }
                 document.addEventListener('pointerdown', unlock, true);
                 document.addEventListener('touchstart', unlock, true);
+                document.addEventListener('click', unlock, true);
                 document.addEventListener('keydown', unlock, true);
+                document.addEventListener('mousemove', unlock, true);
             }
 
             function playBgTrack(idx) {
@@ -1908,7 +1944,7 @@
                     bgCurrentTrack = nextTrack;
                     bgAudio.src = nextTrack;
                 }
-                bgAudio.volume = Math.min(0.6, Math.max(0, Number(GIFT_CONFIG.bgMusicVolume) || 0.22));
+                ensureBgGain();
                 var p = bgAudio.play();
                 if (p && typeof p.catch === 'function') {
                     p.catch(function () {
@@ -1927,7 +1963,7 @@
                 if (bgPausedForVideo || document.hidden) return;
                 parseBgPlaylist();
                 if (!bgPlaylist.length) return;
-                bgAudio.volume = Math.min(0.6, Math.max(0, Number(GIFT_CONFIG.bgMusicVolume) || 0.22));
+                ensureBgGain();
                 if (!bgMusicStarted) {
                     bgMusicStarted = true;
                     playBgTrack(0);
@@ -1946,8 +1982,8 @@
             function resumeBgMusicAfterVideo() {
                 bgPausedForVideo = false;
                 if (document.hidden) return;
+                ensureBgGain();
                 if (bgMusicStarted && bgPlaylist.length > 0) {
-                    bgAudio.volume = Math.min(0.6, Math.max(0, Number(GIFT_CONFIG.bgMusicVolume) || 0.22));
                     bgAudio.play().catch(function () {
                         attachAudioUnlock();
                     });
