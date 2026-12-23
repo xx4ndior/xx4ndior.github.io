@@ -17,7 +17,7 @@
   "cardTitle": "BUON NATALE",
   "cardSubtitle": "a te che mi fai perdere la pazienza ogni volta che stiamo insieme",
   "cardSignature": "da parte di - indovina chi",
-  "videoSrc": "video.mp4",
+  "videoSrc": "video.mov",
   "suspenseStep1": "scopri cosa ti aspetta ...",
   "surprisePhotoSrc": "image.png",
   "finaleTitle": "ma scommetto che l'avessi già capito",
@@ -27,20 +27,7 @@
   "carrier": "",
   "trackingCode": "",
   "bgMusicTracks": "Ariana Grande – Not Just On Christmas.m4a",
-  "bgMusicVolume": 0.09
-}
-    </script>
-  "videoSrc": "c:\Users\giuse\Desktop\copy_D8F20AF2-D6FF-4CDB-B389-EE2EF2CA8E91.MOV",
-  "suspenseStep1": "scopri cosa ti aspetta ...",
-  "surprisePhotoSrc": "image.png",
-  "finaleTitle": "ma scommetto che l'avessi già capito",
-  "finaleMessage": "tracciamento qui sotto xx",
-  "ctaText": "cliccami",
-  "trackingUrl": "https://www.amazon.it/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING&shareToken=c2a94c6c-8a6e-447a-a221-dff6749665df",
-  "carrier": "",
-  "trackingCode": "",
-  "bgMusicTracks": "Ariana Grande – Not Just On Christmas.m4a",
-  "bgMusicVolume": 90
+  "bgMusicVolume": 0.1
 }
     </script>
 
@@ -1223,7 +1210,6 @@
                 <button id="btn-simulate-end" class="link-subtle" style="color:rgba(255,255,255,0.82);" type="button">Salta alla sorpresa &rarr;</button>
             </div>
         </div>
-        <button id="btn-skip-video" type="button">Salta alla sorpresa &rarr;</button>
     </div>
 
     <div id="finale-overlay" role="dialog" aria-modal="true" aria-label="Tracciamento regalo">
@@ -1877,36 +1863,68 @@
             var suspenseStep = 0; // 0 = suspence unica, 1 = rivelazione finale
             var bgAudio = new Audio();
             bgAudio.preload = 'auto';
+            bgAudio.loop = false;
             var bgPlaylist = [];
             var bgTrackIndex = 0;
+            var bgCurrentTrack = '';
             var bgMusicStarted = false;
             var bgPausedForVideo = false;
+            var bgPausedForHidden = false;
+            var unlockListenerAttached = false;
 
             function parseBgPlaylist() {
                 var raw = (GIFT_CONFIG.bgMusicTracks || '').split(',');
                 bgPlaylist = raw.map(function (s) { return s.trim(); }).filter(Boolean);
             }
 
+            function attachAudioUnlock() {
+                if (unlockListenerAttached) return;
+                unlockListenerAttached = true;
+                function unlock() {
+                    if (bgPausedForVideo || document.hidden) return;
+                    if (!bgMusicStarted) {
+                        startBgMusicIfNeeded();
+                    } else if (bgAudio.paused) {
+                        bgAudio.play().catch(function () {});
+                    }
+                    if (!bgAudio.paused) {
+                        document.removeEventListener('pointerdown', unlock, true);
+                        document.removeEventListener('touchstart', unlock, true);
+                        document.removeEventListener('keydown', unlock, true);
+                        unlockListenerAttached = false;
+                    }
+                }
+                document.addEventListener('pointerdown', unlock, true);
+                document.addEventListener('touchstart', unlock, true);
+                document.addEventListener('keydown', unlock, true);
+            }
+
             function playBgTrack(idx) {
                 parseBgPlaylist();
                 if (!bgPlaylist.length) return;
                 bgTrackIndex = ((idx % bgPlaylist.length) + bgPlaylist.length) % bgPlaylist.length;
-                bgAudio.src = bgPlaylist[bgTrackIndex];
+                var nextTrack = bgPlaylist[bgTrackIndex];
+                if (bgCurrentTrack !== nextTrack) {
+                    bgCurrentTrack = nextTrack;
+                    bgAudio.src = nextTrack;
+                }
                 bgAudio.volume = Math.min(0.6, Math.max(0, Number(GIFT_CONFIG.bgMusicVolume) || 0.22));
                 var p = bgAudio.play();
                 if (p && typeof p.catch === 'function') {
-                    p.catch(function () {});
+                    p.catch(function () {
+                        attachAudioUnlock();
+                    });
                 }
             }
 
             bgAudio.addEventListener('ended', function () {
-                if (!bgPausedForVideo && bgPlaylist.length > 0) {
+                if (!bgPausedForVideo && !document.hidden && bgPlaylist.length > 0) {
                     playBgTrack(bgTrackIndex + 1);
                 }
             });
 
             function startBgMusicIfNeeded() {
-                if (bgPausedForVideo) return;
+                if (bgPausedForVideo || document.hidden) return;
                 parseBgPlaylist();
                 if (!bgPlaylist.length) return;
                 bgAudio.volume = Math.min(0.6, Math.max(0, Number(GIFT_CONFIG.bgMusicVolume) || 0.22));
@@ -1914,7 +1932,9 @@
                     bgMusicStarted = true;
                     playBgTrack(0);
                 } else if (bgAudio.paused) {
-                    bgAudio.play().catch(function () {});
+                    bgAudio.play().catch(function () {
+                        attachAudioUnlock();
+                    });
                 }
             }
 
@@ -1925,11 +1945,38 @@
 
             function resumeBgMusicAfterVideo() {
                 bgPausedForVideo = false;
+                if (document.hidden) return;
                 if (bgMusicStarted && bgPlaylist.length > 0) {
                     bgAudio.volume = Math.min(0.6, Math.max(0, Number(GIFT_CONFIG.bgMusicVolume) || 0.22));
-                    bgAudio.play().catch(function () {});
+                    bgAudio.play().catch(function () {
+                        attachAudioUnlock();
+                    });
+                } else {
+                    startBgMusicIfNeeded();
                 }
             }
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    if (!bgAudio.paused) {
+                        bgPausedForHidden = true;
+                        bgAudio.pause();
+                    }
+                    if (animFrameId) {
+                        cancelAnimationFrame(animFrameId);
+                        animFrameId = null;
+                    }
+                } else {
+                    resizeSnow();
+                    resizeGlitter();
+                    if (bgPausedForHidden && !bgPausedForVideo) {
+                        bgPausedForHidden = false;
+                        bgAudio.play().catch(function () {
+                            attachAudioUnlock();
+                        });
+                    }
+                }
+            });
 
             function easeInOutCubic(t) {
                 return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -2315,13 +2362,29 @@
                 giftVideo.currentTime = 0;
                 videoOverlay.classList.add('active');
 
+                function enterFullscreenSafe() {
+                    try {
+                        if (giftVideo.requestFullscreen) {
+                            var fs = giftVideo.requestFullscreen();
+                            if (fs && typeof fs.catch === 'function') fs.catch(function () {});
+                        } else if (giftVideo.webkitEnterFullscreen) {
+                            giftVideo.webkitEnterFullscreen();
+                        } else if (giftVideo.webkitRequestFullscreen) {
+                            giftVideo.webkitRequestFullscreen();
+                        }
+                    } catch (e) {}
+                }
+
                 giftVideo.muted = false;
                 var playPromise = giftVideo.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(function () {
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(function () {
+                        enterFullscreenSafe();
+                    }).catch(function () {
                         giftVideo.muted = true;
                         giftVideo.play().then(function () {
                             btnUnmute.classList.add('is-visible');
+                            enterFullscreenSafe();
                         }).catch(function () {
                             videoFallback.classList.add('is-visible');
                         });
@@ -2334,6 +2397,13 @@
             });
 
             giftVideo.addEventListener('ended', function () {
+                try {
+                    if (document.fullscreenElement && document.exitFullscreen) {
+                        document.exitFullscreen().catch(function () {});
+                    } else if (giftVideo.webkitExitFullscreen) {
+                        giftVideo.webkitExitFullscreen();
+                    }
+                } catch (e) {}
                 goToFinale();
             });
 
@@ -2392,7 +2462,6 @@
                 resumeBgMusicAfterVideo();
             }
 
-            document.getElementById('btn-skip-video').addEventListener('click', goToFinale);
             document.getElementById('btn-simulate-end').addEventListener('click', goToFinale);
             document.getElementById('btn-replay-video').addEventListener('click', function () {
                 finaleOverlay.classList.remove('active');
@@ -2417,6 +2486,7 @@
             });
 
             applyConfigToDOM();
+            startBgMusicIfNeeded();
         })();
     </script>
 </body>
