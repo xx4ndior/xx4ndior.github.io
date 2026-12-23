@@ -27,7 +27,7 @@
   "carrier": "",
   "trackingCode": "",
   "bgMusicTracks": "Ariana Grande – Not Just On Christmas.m4a",
-  "bgMusicVolume": 0.04
+  "bgMusicVolume": 0.03
 }
     </script>
 
@@ -276,10 +276,10 @@
             flex-shrink: 0;
         }
         .card-title-row { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
-        #card-title { font-family: var(--font-display); font-size: clamp(1.32rem, 5vw, 1.78rem); font-weight: 400; line-height: 1.05; color: var(--ink); }
+        #card-title { font-family: var(--font-display); font-size: clamp(1.5rem, 5.5vw, 2rem); font-weight: 400; line-height: 1.05; color: var(--ink); }
         .title-asterisk { width: 14px; height: 14px; flex-shrink: 0; }
-        #card-subtitle { font-family: var(--font-body); font-size: clamp(0.84rem, 3vw, 0.96rem); line-height: 1.3; color: var(--muted); margin-bottom: 10px; max-width: 96%; }
-        #card-signature { margin-top: 8px; font-family: var(--font-display); font-size: 0.96rem; color: #8f8278; }
+        #card-subtitle { font-family: var(--font-body); font-size: clamp(0.95rem, 3.4vw, 1.08rem); line-height: 1.32; color: var(--muted); margin-bottom: 10px; max-width: 96%; }
+        #card-signature { margin-top: 8px; font-family: var(--font-display); font-size: 1.08rem; color: #8f8278; }
         .btn-ruby {
             display: inline-flex;
             align-items: center;
@@ -291,7 +291,7 @@
             background: linear-gradient(180deg, #cf2637 0%, var(--ruby) 100%);
             color: #fffdf9;
             font-family: var(--font-display);
-            font-size: 1.2rem;
+            font-size: 1.32rem;
             text-decoration: none;
             cursor: pointer;
             box-shadow: 0 6px 16px rgba(184, 29, 44, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -345,7 +345,7 @@
         }
 
         #seal-btn.is-animating { animation: none; }
-        #seal-btn svg { width: 100%; height: 100%; display: block; }
+        #seal-btn svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
         @keyframes gingyBreathe {
             0%, 100% { transform: translate3d(-50%, -50%, 0) rotate(-1deg) scale(1); }
@@ -358,11 +358,6 @@
             pointer-events: none;
         }
 
-        /* Rottura rapida del gingerbread in posa shock stile anime */
-        #seal-btn svg {
-            overflow: visible;
-        }
-        /* Nello stato integro (prima del tocco) usa una sola sagoma pulita senza clip-path a metà */
         #seal-btn:not(.is-cracked) .gingy-half-top,
         #seal-btn:not(.is-cracked) .gingy-half-bottom,
         #seal-btn:not(.is-cracked) .gingy-crack-line,
@@ -385,20 +380,10 @@
             transform-origin: 50% 0%;
             animation: gingyShockBottom 0.42s cubic-bezier(0.2, 1.35, 0.3, 1) forwards;
         }
-        .gingy-face-pain {
-            opacity: 1;
-        }
-        .gingy-red-icing {
-            opacity: 1;
-        }
-        .gingy-crack-line {
-            opacity: 1;
-            stroke-dasharray: 160;
-            stroke-dashoffset: 0;
-        }
-        .gingy-shock-lines {
-            opacity: 1;
-        }
+        .gingy-face-pain { opacity: 1; }
+        .gingy-red-icing { opacity: 1; }
+        .gingy-crack-line { opacity: 1; stroke-dasharray: 160; stroke-dashoffset: 0; }
+        .gingy-shock-lines { opacity: 1; }
         @keyframes gingyShockTop {
             0% { transform: translate(0, 0) rotate(0deg); }
             25% { transform: translate(-4px, -7px) rotate(-5deg); }
@@ -423,7 +408,7 @@
 
         #hint-text {
             font-family: var(--font-display);
-            font-size: clamp(1.14rem, 4.1vw, 1.38rem);
+            font-size: clamp(1.28rem, 4.5vw, 1.56rem);
             color: #4f443e;
             text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
             transition: opacity 0.28s ease;
@@ -462,7 +447,7 @@
 
         #video-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
-        #btn-close-video, #btn-unmute, #btn-skip-video {
+        #btn-close-video, #btn-unmute {
             position: fixed;
             z-index: 65;
             cursor: pointer;
@@ -545,18 +530,6 @@
 
         .fallback-upload-btn input { display: none; }
 
-        #btn-skip-video {
-            bottom: max(18px, env(safe-area-inset-bottom));
-            right: max(18px, env(safe-area-inset-right));
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.8);
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
         #finale-overlay {
             position: fixed;
             inset: 0;
@@ -575,7 +548,6 @@
 
         #finale-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
-        /* Sequenza di suspence interattiva prima della rivelazione finale */
         .finale-suspense-screen {
             display: none;
             flex-direction: column;
@@ -596,7 +568,7 @@
         .finale-suspense-screen.is-visible { display: flex; }
         .suspense-text {
             font-family: var(--font-display);
-            font-size: clamp(1.9rem, 7vw, 2.7rem);
+            font-size: clamp(2.1rem, 7.6vw, 2.95rem);
             line-height: 1.15;
             color: var(--ink);
         }
@@ -605,7 +577,7 @@
         }
         .suspense-hint {
             font-family: var(--font-body);
-            font-size: 0.96rem;
+            font-size: 1.08rem;
             color: var(--muted);
             padding: 6px 14px;
             border-radius: 999px;
@@ -636,7 +608,6 @@
         }
         .finale-card.is-visible { display: flex; }
 
-        /* Cornice foto sovraimpressa nello step finale */
         .surprise-photo-frame {
             width: 100%;
             max-width: 320px;
@@ -673,7 +644,7 @@
         .surprise-photo-frame:not(.has-photo) img { display: none; }
 
         .finale-title-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-        #finale-title { font-family: var(--font-display); font-size: clamp(1.75rem, 6vw, 2.3rem); font-weight: 400; color: var(--ink); }
+        #finale-title { font-family: var(--font-display); font-size: clamp(1.95rem, 6.6vw, 2.55rem); font-weight: 400; color: var(--ink); }
         .finale-journey {
             display: inline-flex;
             align-items: flex-end;
@@ -685,17 +656,8 @@
             border: 1px solid rgba(180, 165, 145, 0.35);
             image-rendering: pixelated;
         }
-        .finale-tree {
-            width: 26px;
-            height: 30px;
-            flex-shrink: 0;
-        }
-        .finale-road {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin-bottom: 6px;
-        }
+        .finale-tree { width: 26px; height: 30px; flex-shrink: 0; }
+        .finale-road { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px; }
         .road-dash {
             width: 8px;
             height: 3px;
@@ -723,8 +685,8 @@
             0%, 100% { opacity: 0.35; }
             50% { opacity: 1; }
         }
-        #finale-message { font-size: 1rem; color: var(--muted); margin: 12px 0 22px; }
-        #tracking-link { width: 100%; max-width: 260px; padding: 13px 24px; font-size: 1.35rem; }
+        #finale-message { font-size: 1.12rem; color: var(--muted); margin: 12px 0 22px; }
+        #tracking-link { width: 100%; max-width: 260px; padding: 13px 24px; font-size: 1.48rem; }
 
         #tracking-meta {
             display: none;
@@ -793,32 +755,26 @@
                 <article id="letter-card" class="letter-card" aria-live="polite">
                     <div class="card-keepsake-strip" aria-label="Shrek con cappello di Natale, stella dell'albero e pandoro">
                         <svg class="card-pixel-icon" viewBox="0 0 14 14" aria-hidden="true">
-                            <!-- Cappello di Natale -->
                             <rect x="6" y="0" width="2" height="1" fill="#c81d25"/>
                             <rect x="4" y="1" width="5" height="1" fill="#c81d25"/>
                             <rect x="3" y="2" width="7" height="1" fill="#b81d2c"/>
                             <rect x="9" y="1" width="2" height="2" fill="#ffffff"/>
                             <rect x="2" y="3" width="10" height="2" fill="#ffffff"/>
-                            <!-- Orecchie a tubo di Shrek -->
                             <rect x="0" y="5" width="2" height="2" fill="#6b9e3b"/>
                             <rect x="12" y="5" width="2" height="2" fill="#6b9e3b"/>
-                            <!-- Testa verde di Shrek -->
                             <rect x="2" y="5" width="10" height="6" fill="#7cb342"/>
                             <rect x="3" y="6" width="8" height="4" fill="#8bc34a"/>
-                            <!-- Sopracciglia sollevate e occhi vispi -->
                             <rect x="3" y="6" width="3" height="1" fill="#558b2f"/>
                             <rect x="8" y="6" width="3" height="1" fill="#558b2f"/>
                             <rect x="4" y="7" width="2" height="1" fill="#fffdf9"/>
                             <rect x="8" y="7" width="2" height="1" fill="#fffdf9"/>
                             <rect x="5" y="7" width="1" height="1" fill="#2c2420"/>
                             <rect x="8" y="7" width="1" height="1" fill="#2c2420"/>
-                            <!-- Naso e sorriso allegro -->
                             <rect x="6" y="8" width="2" height="1" fill="#689f38"/>
                             <rect x="3" y="9" width="1" height="1" fill="#4e7a24"/>
                             <rect x="10" y="9" width="1" height="1" fill="#4e7a24"/>
                             <rect x="4" y="10" width="6" height="1" fill="#4e7a24"/>
                             <rect x="5" y="9" width="4" height="1" fill="#d97770"/>
-                            <!-- Colletto camicia -->
                             <rect x="3" y="11" width="8" height="2" fill="#f2eadc"/>
                             <rect x="5" y="11" width="4" height="2" fill="#9c6f44"/>
                         </svg>
@@ -832,7 +788,6 @@
                             <rect x="5" y="4" width="2" height="2" fill="#fff6cc"/>
                         </svg>
                         <svg class="card-pixel-icon" viewBox="0 0 16 16" aria-hidden="true">
-                            <!-- Pandoro a tronco di cono a stella (8 punte) con spolverata di zucchero a velo -->
                             <rect x="6" y="1" width="4" height="1" fill="#e5b130"/>
                             <rect x="5" y="2" width="6" height="1" fill="#d99b38"/>
                             <rect x="5" y="3" width="6" height="2" fill="#c98624"/>
@@ -841,11 +796,9 @@
                             <rect x="2" y="9" width="12" height="2" fill="#d99b38"/>
                             <rect x="1" y="11" width="14" height="2" fill="#b8731b"/>
                             <rect x="2" y="13" width="12" height="1" fill="#9c5e14"/>
-                            <!-- Costolature a stella -->
                             <rect x="7" y="2" width="2" height="11" fill="#e8b84b" opacity="0.55"/>
                             <rect x="4" y="6" width="1" height="6" fill="#a86819" opacity="0.5"/>
                             <rect x="11" y="6" width="1" height="6" fill="#a86819" opacity="0.5"/>
-                            <!-- Zucchero a velo -->
                             <rect x="6" y="1" width="4" height="1" fill="#fffdf9"/>
                             <rect x="5" y="2" width="2" height="1" fill="#fffdf9"/>
                             <rect x="9" y="2" width="2" height="1" fill="#fffdf9"/>
@@ -948,24 +901,12 @@
                             <stop offset="0%" stop-color="#d85a53"/>
                             <stop offset="100%" stop-color="#b63a35"/>
                         </linearGradient>
-                        <linearGradient id="redIcingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ff6b78"/>
-                            <stop offset="48%" stop-color="#d83a44"/>
-                            <stop offset="100%" stop-color="#9e1b24"/>
-                        </linearGradient>
                         <linearGradient id="redRoyalIcing" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#fff4f5"/>
                             <stop offset="22%" stop-color="#ff6d79"/>
                             <stop offset="68%" stop-color="#d82b3a"/>
                             <stop offset="100%" stop-color="#9e1722"/>
                         </linearGradient>
-                        <linearGradient id="redPoolIcing" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="35%" stop-color="#ffa3ab"/>
-                            <stop offset="80%" stop-color="#eb5462"/>
-                            <stop offset="100%" stop-color="#cf3644"/>
-                        </linearGradient>
-                        <!-- Gradiente viola/nero stile manga per le linee di shock/pietrificazione -->
                         <linearGradient id="mangaGloomLine" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#140c2b" stop-opacity="0.96"/>
                             <stop offset="50%" stop-color="#3c2670" stop-opacity="0.78"/>
@@ -1055,7 +996,6 @@
                                     <path d="M -16,0 Q -8,-6 0,0 Q 8,6 16,0" stroke="#edf2f8" stroke-width="7.6"/>
                                     <path d="M -16,-0.6 Q -8,-6.6 0,-0.6 Q 8,5.4 16,-0.6" stroke="#ffffff" stroke-width="5.2"/>
                                 </g>
-                                <!-- Schizzi di ghiaccia reale rossa su viso e braccia (senza duplicare lo zig-zag) -->
                                 <path d="M44,96 Q54,104 62,110" stroke="#8f1d24" stroke-width="7.4"/>
                                 <path d="M44,95.4 Q54,103.4 62,109.4" stroke="url(#redRoyalIcing)" stroke-width="4.6"/>
                                 <path d="M212,92 Q201,101 191,109" stroke="#8f1d24" stroke-width="7.4"/>
@@ -1080,19 +1020,15 @@
                                           fill="none" stroke="url(#mouthRed)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
                                 </g>
                                 <g class="gingy-face-pain">
-                                    <!-- X w X in ghiaccia reale a doppio tratto, coerente con le decorazioni del biscotto -->
                                     <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                        <!-- Occhi X in ghiaccia reale celeste/bianca -->
                                         <path d="M97,56 L112,70 M112,56 L97,70" stroke="#72a0be" stroke-width="9.4"/>
                                         <path d="M97,55.2 L112,69.2 M112,55.2 L97,69.2" stroke="#ffffff" stroke-width="5.8"/>
                                         <path d="M135,56 L150,70 M150,56 L135,70" stroke="#72a0be" stroke-width="9.4"/>
                                         <path d="M135,55.2 L150,69.2 M150,55.2 L135,69.2" stroke="#ffffff" stroke-width="5.8"/>
-                                        <!-- Bocca a w in ghiaccia reale rossa con bordo glassato -->
                                         <path d="M107,84 L115,93 L123.5,84 L132,93 L140,84"
                                               stroke="#8f1d24" stroke-width="10.2"/>
                                         <path d="M107,83.2 L115,92.2 L123.5,83.2 L132,92.2 L140,83.2"
                                               stroke="url(#redRoyalIcing)" stroke-width="6.4"/>
-                                        <!-- Piccolo X laterale in ghiaccia reale -->
                                         <path d="M159,54 L166,61 M166,54 L159,61" stroke="#edf2f8" stroke-width="5.8"/>
                                         <path d="M159,53.4 L166,60.4 M166,53.4 L159,60.4" stroke="#ffffff" stroke-width="3.6"/>
                                     </g>
@@ -1142,18 +1078,15 @@
                             </g>
                         </g>
                     </g>
-                    <!-- Linea di frattura in ghiaccia reale a singolo strato (senza sovrapposizioni) -->
                     <g class="gingy-crack-line" clip-path="url(#gingy-body-clip)" stroke-linecap="round" stroke-linejoin="round" fill="none">
                         <polyline points="42,156 64,126 86,176 108,120 128,180 148,118 168,178 190,128 212,158" stroke="#6d0e16" stroke-width="11.2"/>
                         <polyline points="42,155.2 64,125.2 86,175.2 108,119.2 128,179.2 148,117.2 168,177.2 190,127.2 212,157.2" stroke="url(#redRoyalIcing)" stroke-width="6.8"/>
                         <polyline points="44,153.6 64,123.6 86,173.6 108,117.6 128,177.6 148,115.6 168,175.6 190,125.6 210,155.6" stroke="rgba(255,255,255,0.58)" stroke-width="1.9"/>
                     </g>
-                    <!-- Linee shock anime in ghiaccia reale -->
                     <g class="gingy-shock-lines" clip-path="url(#gingy-body-clip)" stroke-linecap="round" fill="none">
                         <path d="M22,36 L36,48 M236,34 L222,46 M126,4 L126,16" stroke="#edf2f8" stroke-width="6.8"/>
                         <path d="M22,35.4 L36,47.4 M236,33.4 L222,45.4 M126,3.4 L126,15.4" stroke="#ffffff" stroke-width="4.2"/>
                     </g>
-                    <!-- Fascia blu/viola a righe fitte verticali sulla fronte (stile anime imbarazzato/pietrificato) -->
                     <g class="gingy-shock-lines" clip-path="url(#gingy-body-clip)">
                         <path d="M68,14 L184,14 L184,74 Q126,86 68,74 Z" fill="url(#mangaGloomTint)"/>
                         <g stroke="url(#mangaGloomLine)" stroke-linecap="round">
@@ -1175,7 +1108,6 @@
                             <line x1="170" y1="24" x2="170" y2="68" stroke-width="1.6"/>
                         </g>
                     </g>
-                    <!-- Linee viola/nere verticali attorno alla testa (fuori dalla sagoma) e goccia di sudore -->
                     <g class="gingy-shock-lines" stroke="url(#mangaAuraLine)" stroke-linecap="round" fill="none">
                         <path d="M56,22 Q54,58 56,96" stroke-width="3.6"/>
                         <path d="M44,34 Q42,68 44,108" stroke-width="2.4"/>
@@ -1213,7 +1145,6 @@
     </div>
 
     <div id="finale-overlay" role="dialog" aria-modal="true" aria-label="Tracciamento regalo">
-        <!-- Schermata di suspence unica cliccabile con pacco e albero -->
         <div id="finale-suspense" class="finale-suspense-screen" role="button" tabindex="0" aria-label="Continua per scoprire la sorpresa">
             <p id="suspense-text" class="suspense-text">Aspetta un attimo...</p>
             <div class="finale-journey" aria-hidden="true">
@@ -1263,7 +1194,6 @@
             <span id="suspense-hint" class="suspense-hint">Tocca per scoprire la sorpresa</span>
         </div>
 
-        <!-- Step finale: foto sovraimpressa + titolo + messaggio + bottone link -->
         <div id="finale-card" class="finale-card">
             <div id="surprise-photo-frame" class="surprise-photo-frame">
                 <img id="surprise-photo-img" src="" alt="Foto della sorpresa">
@@ -1316,15 +1246,15 @@
                 cardSignature: 'da parte di - indovina chi',
                 videoSrc: 'video.mp4',
                 suspenseStep1: 'scopri cosa ti aspetta ...',
-                surprisePhotoSrc: 'c:\\Users\\giuse\\Pictures\\Screenshots\\Screenshot 2026-12-23 152749.png',
+                surprisePhotoSrc: 'image.png',
                 finaleTitle: "ma scommetto che l'avessi già capito",
                 finaleMessage: 'tracciamento qui sotto xx',
                 ctaText: 'cliccami',
-                trackingUrl: 'https://www.amazon.it/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING&shareToken=c2a94c6c-8a6e-447a-a221-dff6749665df',
+                trackingUrl: 'https://www.amazon.it/egreetings/reveal?orderId=405-2782683-5856339&code=3fcee386-6121-4625-9d3d-1677d2f5aede&ref_=cm_sgr_egreeting',
                 carrier: '',
                 trackingCode: '',
-                bgMusicTracks: '',
-                bgMusicVolume: 0.22
+                bgMusicTracks: 'Ariana Grande – Not Just On Christmas.m4a',
+                bgMusicVolume: 0.04
             };
 
             try {
@@ -1336,13 +1266,6 @@
                             if (typeof parsed[k] === typeof GIFT_CONFIG[k]) GIFT_CONFIG[k] = parsed[k];
                         });
                     }
-                }
-            } catch (e) {}
-
-            var btnCustomize = document.getElementById('btn-customize');
-            try {
-                if (new URLSearchParams(window.location.search).get('regalo') === '1' && btnCustomize) {
-                    btnCustomize.style.display = 'none';
                 }
             } catch (e) {}
 
@@ -1662,7 +1585,6 @@
             }
             requestAnimationFrame(tickPetals);
 
-            /* Animazione dinamica degli sparkle del gingerbread via JS (fluida e compatibile con iOS/Safari) */
             var twinkleEls = Array.prototype.slice.call(document.querySelectorAll('.icing-twinkle'));
             var twinkleMeta = twinkleEls.map(function (el, idx) {
                 var cx = 126, cy = 180;
@@ -1680,13 +1602,7 @@
                         }
                     } catch (e) {}
                 }
-                return {
-                    el: el,
-                    cx: cx,
-                    cy: cy,
-                    period: 1400 + (idx % 5) * 260,
-                    phase: idx * 0.9
-                };
+                return { el: el, cx: cx, cy: cy, period: 1400 + (idx % 5) * 260, phase: idx * 0.9 };
             });
 
             function tickTwinkles(now) {
@@ -1724,7 +1640,6 @@
 
             function spawnGoldBurst(cx, cy) {
                 flashes.push({ x: cx, y: cy, r: 10, maxR: Math.max(gW, gH) * 0.42, alpha: 0.72 });
-
                 for (var i = 0; i < 240; i++) {
                     var angle = Math.random() * Math.PI * 2;
                     var speed = 2.5 + Math.random() * 14.5;
@@ -1741,7 +1656,6 @@
                         vRot: (Math.random() - 0.5) * 0.18
                     });
                 }
-
                 var mouths = [0.1, 0.3, 0.5, 0.7, 0.9];
                 mouths.forEach(function (mx, idx) {
                     var topX = gW * mx;
@@ -1791,7 +1705,6 @@
 
             function tickGlitter() {
                 glitterCtx.clearRect(0, 0, gW, gH);
-
                 for (var f = flashes.length - 1; f >= 0; f--) {
                     var fl = flashes[f];
                     fl.r += (fl.maxR - fl.r) * 0.14;
@@ -1805,7 +1718,6 @@
                     glitterCtx.fill();
                     if (fl.alpha < 0.02) flashes.splice(f, 1);
                 }
-
                 for (var i = sparks.length - 1; i >= 0; i--) {
                     var s = sparks[i];
                     s.vx *= 0.94;
@@ -1814,7 +1726,6 @@
                     s.y += s.vy;
                     s.rot += s.vRot;
                     s.alpha -= s.decay;
-
                     if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
                     glitterCtx.save();
                     glitterCtx.globalAlpha = Math.max(0, s.alpha);
@@ -1825,7 +1736,6 @@
                     else glitterCtx.fillRect(-s.size * 0.5, -s.size * 0.5, s.size, s.size);
                     glitterCtx.restore();
                 }
-
                 requestAnimationFrame(tickGlitter);
             }
             requestAnimationFrame(tickGlitter);
@@ -1860,7 +1770,8 @@
             var envState = 'closed';
             var animFrameId = null;
             var localObjectUrl = null;
-            var suspenseStep = 0; // 0 = suspence unica, 1 = rivelazione finale
+            var suspenseStep = 0;
+
             var bgAudio = new Audio();
             bgAudio.preload = 'auto';
             bgAudio.loop = false;
@@ -1882,6 +1793,8 @@
             }
 
             function ensureBgGain() {
+                var vol = getTargetBgVolume();
+                bgAudio.volume = vol;
                 try {
                     if (!bgAudioCtx) {
                         var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1895,11 +1808,12 @@
                     if (bgAudioCtx.state === 'suspended') {
                         bgAudioCtx.resume().catch(function () {});
                     }
-                    var vol = getTargetBgVolume();
                     bgGainNode.gain.setValueAtTime(vol, bgAudioCtx.currentTime);
-                    bgAudio.volume = 1;
+                    if (bgAudioCtx.state === 'running') {
+                        bgAudio.volume = 1;
+                    }
                 } catch (e) {
-                    bgAudio.volume = getTargetBgVolume();
+                    bgAudio.volume = vol;
                 }
             }
 
@@ -1914,17 +1828,23 @@
                 function unlock() {
                     if (bgPausedForVideo || document.hidden) return;
                     ensureBgGain();
+                    if (bgAudioCtx && bgAudioCtx.state === 'suspended') {
+                        bgAudioCtx.resume().then(function () {
+                            ensureBgGain();
+                        }).catch(function () {});
+                    }
                     if (!bgMusicStarted) {
                         startBgMusicIfNeeded();
                     } else if (bgAudio.paused) {
                         bgAudio.play().catch(function () {});
                     }
-                    if (!bgAudio.paused) {
+                    if (!bgAudio.paused && (!bgAudioCtx || bgAudioCtx.state === 'running')) {
                         document.removeEventListener('pointerdown', unlock, true);
                         document.removeEventListener('touchstart', unlock, true);
                         document.removeEventListener('click', unlock, true);
                         document.removeEventListener('keydown', unlock, true);
                         document.removeEventListener('mousemove', unlock, true);
+                        document.removeEventListener('scroll', unlock, true);
                         unlockListenerAttached = false;
                     }
                 }
@@ -1933,6 +1853,7 @@
                 document.addEventListener('click', unlock, true);
                 document.addEventListener('keydown', unlock, true);
                 document.addEventListener('mousemove', unlock, true);
+                document.addEventListener('scroll', unlock, true);
             }
 
             function playBgTrack(idx) {
@@ -2099,13 +2020,10 @@
                     var now = ctx.currentTime;
                     var duration = 2.6;
 
-                    /* Coro/folla che esulta: più bande di rumore filtrato con inviluppo a crescendo */
                     var crowdLen = Math.floor(ctx.sampleRate * duration);
                     var crowdBuf = ctx.createBuffer(1, crowdLen, ctx.sampleRate);
                     var crowdData = crowdBuf.getChannelData(0);
-                    for (var i = 0; i < crowdLen; i++) {
-                        crowdData[i] = Math.random() * 2 - 1;
-                    }
+                    for (var i = 0; i < crowdLen; i++) crowdData[i] = Math.random() * 2 - 1;
 
                     var bands = [
                         { freq: 620, q: 1.4, gain: 0.22 },
@@ -2115,35 +2033,29 @@
                     bands.forEach(function (b, idx) {
                         var src = ctx.createBufferSource();
                         src.buffer = crowdBuf;
-
                         var filter = ctx.createBiquadFilter();
                         filter.type = 'bandpass';
                         filter.frequency.setValueAtTime(b.freq * 0.92, now);
                         filter.frequency.linearRampToValueAtTime(b.freq * 1.08, now + 0.45);
                         filter.frequency.linearRampToValueAtTime(b.freq * 0.96, now + duration);
                         filter.Q.setValueAtTime(b.q, now);
-
                         var g = ctx.createGain();
                         g.gain.setValueAtTime(0.0001, now);
                         g.gain.linearRampToValueAtTime(b.gain, now + 0.18 + idx * 0.04);
                         g.gain.setValueAtTime(b.gain * 0.92, now + 1.05);
                         g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
                         src.connect(filter);
                         filter.connect(g);
                         g.connect(ctx.destination);
                         src.start(now);
                     });
 
-                    /* Battito di mani sparso (applausi) */
                     for (var c = 0; c < 18; c++) {
                         var tClap = now + 0.08 + Math.random() * 1.85;
                         var clapLen = Math.floor(ctx.sampleRate * 0.045);
                         var clapBuf = ctx.createBuffer(1, clapLen, ctx.sampleRate);
                         var clapData = clapBuf.getChannelData(0);
-                        for (var k = 0; k < clapLen; k++) {
-                            clapData[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / clapLen, 3.5);
-                        }
+                        for (var k = 0; k < clapLen; k++) clapData[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / clapLen, 3.5);
                         var clapSrc = ctx.createBufferSource();
                         clapSrc.buffer = clapBuf;
                         var clapFilter = ctx.createBiquadFilter();
@@ -2165,12 +2077,8 @@
                 var cx = gW * 0.5;
                 var cy = gH * 0.44;
                 spawnGoldBurst(cx, cy);
-                setTimeout(function () {
-                    spawnGoldBurst(gW * 0.24, gH * 0.34);
-                }, 220);
-                setTimeout(function () {
-                    spawnGoldBurst(gW * 0.76, gH * 0.34);
-                }, 420);
+                setTimeout(function () { spawnGoldBurst(gW * 0.24, gH * 0.34); }, 220);
+                setTimeout(function () { spawnGoldBurst(gW * 0.76, gH * 0.34); }, 420);
             }
 
             function openEnvelopeSequence() {
@@ -2198,7 +2106,6 @@
 
                 function step(now) {
                     var t = Math.min(1, (now - animStart) / duration);
-
                     if (t < 0.22) {
                         var st = easeInOutCubic(t / 0.22);
                         sealBtn.style.opacity = String(1 - st);
@@ -2207,7 +2114,6 @@
                         sealBtn.style.opacity = '0';
                         sealBtn.style.visibility = 'hidden';
                     }
-
                     if (t < 0.44) {
                         var ft = easeInOutCubic(t / 0.44);
                         var angle = ft * 180;
@@ -2230,7 +2136,6 @@
                         flapInner.style.display = 'block';
                         flapInner.style.transform = 'perspective(780px) scaleY(1)';
                     }
-
                     if (t >= 0.26) {
                         var et = easeInOutCubic((t - 0.26) / 0.74);
                         if (et > 0.35 && !letterSlot.classList.contains('is-front')) {
@@ -2246,7 +2151,6 @@
                         var scaleVal = 0.96 + et * 0.04;
                         letterCard.style.transform = 'translate3d(-50%,' + baseY.toFixed(2) + '%,0) translateY(' + shiftPx.toFixed(1) + 'px) scale(' + scaleVal.toFixed(4) + ')';
                     }
-
                     if (t < 1) {
                         animFrameId = requestAnimationFrame(step);
                     } else {
@@ -2255,7 +2159,6 @@
                         letterCard.style.zIndex = '12';
                         letterCard.style.pointerEvents = 'auto';
                         letterCard.style.willChange = 'auto';
-                        petalRefs.forEach(function (pr) { pr.el.style.willChange = 'auto'; });
                         envelopeScene.classList.add('is-revealed');
                         hintText.textContent = 'Tocca la busta per richiudere';
                         hintText.classList.remove('is-hidden');
@@ -2281,7 +2184,6 @@
 
                 var centerShiftPx = getCardCenterShiftPx(-62, 1.0);
                 var smoothCenterOut = 1;
-
                 var duration = 1220;
                 var start = performance.now();
                 var swappedToOuter = false;
@@ -2289,7 +2191,6 @@
 
                 function step(now) {
                     var t = Math.min(1, (now - start) / duration);
-
                     var rt = easeInOutCubic(Math.min(1, t / 0.66));
                     var targetCenterOut = Math.max(0, 1 - rt * 1.65);
                     smoothCenterOut += (targetCenterOut - smoothCenterOut) * 0.28;
@@ -2304,7 +2205,6 @@
                         letterSlot.classList.remove('is-front');
                         letterCard.style.zIndex = '2';
                     }
-
                     if (t >= 0.46) {
                         var ft = easeInOutCubic((t - 0.46) / 0.54);
                         var angle = ft * 180;
@@ -2325,14 +2225,12 @@
                             flapShadow.style.opacity = String(ft * 0.25);
                         }
                     }
-
                     if (t >= 0.74) {
                         var st = easeInOutCubic((t - 0.74) / 0.26);
                         sealBtn.style.visibility = 'visible';
                         sealBtn.style.opacity = String(st);
                         sealBtn.style.transform = 'translate3d(-50%,' + (-53 + st * 3) + '%,0) scale(' + (1.06 - st * 0.06).toFixed(4) + ')';
                     }
-
                     if (t < 1) {
                         animFrameId = requestAnimationFrame(step);
                     } else {
@@ -2341,26 +2239,22 @@
                         flapOuter.style.transform = 'perspective(780px) scaleY(1)';
                         flapInner.style.display = 'none';
                         flapShadow.style.opacity = '0';
-
                         letterSlot.classList.remove('is-front');
                         letterCard.style.zIndex = '2';
                         letterCard.style.opacity = '0';
                         letterCard.style.pointerEvents = 'none';
                         letterCard.style.transform = 'translate3d(-50%, 16%, 0) scale(0.97)';
                         letterCard.style.willChange = 'auto';
-
                         sealBtn.classList.remove('is-animating');
                         sealBtn.classList.remove('is-cracked');
                         sealBtn.style.pointerEvents = 'auto';
                         sealBtn.style.visibility = 'visible';
                         sealBtn.style.opacity = '1';
                         sealBtn.style.transform = 'translate3d(-50%, -50%, 0)';
-
                         hintText.textContent = GIFT_CONFIG.inviteText || 'Per te — tocca il biscotto per aprire';
                         hintText.classList.remove('is-hidden');
                     }
                 }
-
                 animFrameId = requestAnimationFrame(step);
             }
 
@@ -2369,12 +2263,7 @@
                 if (envState !== 'revealed') return;
                 if (videoOverlay.classList.contains('active') || finaleOverlay.classList.contains('active')) return;
                 if (e.target.closest('#btn-watch-video, #video-overlay, #finale-overlay')) return;
-
-                if (letterCard.contains(e.target)) {
-                    closeEnvelopeSequence();
-                    return;
-                }
-
+                if (letterCard.contains(e.target)) { closeEnvelopeSequence(); return; }
                 var cardRect = letterCard.getBoundingClientRect();
                 var pad = 56;
                 var nearCard = (
@@ -2383,9 +2272,7 @@
                     e.clientY >= cardRect.top - pad &&
                     e.clientY <= cardRect.bottom + pad
                 );
-                if (nearCard || envelopeScene.contains(e.target)) {
-                    closeEnvelopeSequence();
-                }
+                if (nearCard || envelopeScene.contains(e.target)) closeEnvelopeSequence();
             });
 
             function openVideoOverlay() {
